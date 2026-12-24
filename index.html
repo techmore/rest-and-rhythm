@@ -6,61 +6,11 @@
 <meta name="robots" content="noindex">
 <title>Rest &amp; Rhythm</title>
 <meta name="description" content="Warm bread, good books and a quiet bell. A small house of prayer and hospitality in the making, inspired by the Rule of St. Benedict.">
-<style>
-:root{--page:#f3f5f1;--ink:#1d2a24;--soft:#53625a;--line:#c5cec6;--red:#a32a1e;--wood:#20382e;--on-wood:#eef3ec;--on-soft:#b9cabf}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--ink);font:1.125rem/1.6 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
-.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
-h1,h2,h3{font-weight:500;line-height:1.12;text-wrap:balance;margin:0}
-h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem}
-h3{font-size:1.3rem;margin-bottom:.35rem}
-p{margin:0 0 1rem;max-width:38rem}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-header{background:var(--wood);color:var(--on-wood);padding:1.5rem 0 4.5rem}
-header :focus-visible{outline-color:var(--on-wood)}
-nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-bottom:clamp(3.5rem,10vw,7rem)}
-nav a{text-decoration:none;padding:.5rem 0;color:var(--on-soft)}
-nav a:hover{color:var(--on-wood);text-decoration:underline;text-underline-offset:.3em}
-h1{font-size:clamp(3.2rem,11vw,7rem);letter-spacing:-.025em;margin-bottom:1.5rem}
-.lead{font-size:1.4rem;line-height:1.45;max-width:32rem}
-button{font:inherit;color:var(--wood);background:var(--on-wood);border:0;border-radius:3px;padding:.75rem 1.4rem;margin-top:.75rem;cursor:pointer}
-button:hover{background:#fff}
-#said{min-height:3.4rem;margin:1.25rem 0 0;color:var(--on-soft)}
-#said i{color:var(--on-wood)}
-.status{border-bottom:1px solid var(--line);padding:1.5rem 0}
-.status p{margin:0;max-width:46rem}
-.status strong{color:var(--red);font-weight:600}
-section{padding:4.5rem 0 0}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 3.5rem;margin-top:2rem}
-.hours{list-style:none;margin:2rem 0 0;padding:0;border-top:1px solid var(--line)}
-.hours li{display:grid;grid-template-columns:7rem 11rem 1fr;gap:.2rem 1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
-.hours span{color:var(--soft)}
-.hours b{font-weight:500;color:var(--red)}
-.hours div p{margin:0}
-.hours i{color:var(--soft)}
-ol.rule{margin:1.5rem 0 0;padding-left:1.7rem;columns:2;column-gap:3.5rem}
-ol.rule li{break-inside:avoid;padding:0 0 .8rem .4rem}
-ol.rule li::marker{color:var(--red)}
-blockquote{margin:4.5rem 0 0;padding:3.5rem 0;background:var(--wood);color:var(--on-wood)}
-blockquote p{font-size:clamp(1.4rem,3.4vw,2rem);line-height:1.35;margin:0 0 .8rem;max-width:44rem}
-blockquote footer{padding:0;margin:0;color:var(--on-soft)}
-ul.plain{margin:0;padding-left:1.2rem}
-ul.plain li{margin-bottom:.45rem}
-body>footer{margin-top:5rem;border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--soft)}
-@media(max-width:44rem){
- .pair{grid-template-columns:1fr}
- ol.rule{columns:1}
- .hours li{grid-template-columns:1fr}
- section{padding-top:3.5rem}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="wrap">
-<nav aria-label="Page"><a href="#place">The place</a><a href="#day">The day</a><a href="#stay">Staying</a><a href="#rule">Our little rule</a></nav>
+<nav aria-label="Page"><a href="#place">The place</a><a href="#day">The day</a><a href="#stay">Staying</a><a href="#rule">Our little rule</a><a href="house.html">Guest house and chapel</a></nav>
 <h1>Rest &amp; Rhythm</h1>
 <p class="lead">Warm bread. Good books. A quiet bell at the edge of the woods. Come as you are.</p>
 <button type="button" id="bell">Ring the bell</button>
@@ -95,7 +45,7 @@ body>footer{margin-top:5rem;border-top:1px solid var(--line);padding:2rem 0 3rem
 
 <section id="stay"><div class="wrap">
 <h2>Staying a while</h2>
-<p>In time, we hope to offer simple rooms to a few guests, for people who need space to rest, read, pray and find their footing. This is a later step, and we’ll take it slowly.</p>
+<p>In time, we hope to offer simple rooms to a few guests, for people who need space to rest, read, pray and find their footing. This is a later step, and we’ll take it slowly. Read <a href="house.html">what’s expected in the guest house and chapel</a>.</p>
 <div class="pair">
 <div><h3>What we picture</h3><ul class="plain"><li>Up to three guests, each with a private room</li><li>Sleeping quarters separate from the gathering space</li><li>Short retreats first, longer stays later</li><li>Free or low cost</li><li>Shared meals, light work and a daily rhythm</li></ul></div>
 <div><h3>What we promise</h3><ul class="plain"><li>You may leave whenever you want</li><li>Your phone, medicine, money and keys stay with you</li><li>Living simply is an invitation, never a test</li><li>We offer rest and company, not medical care or treatment</li></ul></div>
