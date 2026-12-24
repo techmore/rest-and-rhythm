@@ -5,55 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Shop menu board | Rest &amp; Rhythm</title>
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
 <style>
-body{background:var(--wood);color:var(--on-wood);min-height:100vh;display:flex;flex-direction:column}
-.bar{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-items:center;padding:.6rem clamp(1.25rem,3.5vw,4rem);background:#172a22;color:var(--on-soft);font-size:1rem}
-.bar a{padding:.4rem 0}
-.bar button{margin:0 0 0 auto;padding:.4rem 1rem}
-.bar :focus-visible{outline-color:var(--on-wood)}
-main{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(1.5rem,3.5vh,3rem);padding:clamp(1.25rem,3.5vh,3rem) clamp(1.25rem,3.5vw,4rem)}
-h1{font-size:clamp(2.6rem,5.4vw,6rem);margin:0}
-.top p{font-size:clamp(1.15rem,1.7vw,1.9rem);margin:.4rem 0 0;max-width:none;color:var(--on-soft)}
-.cols{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(2rem,4vw,5rem)}
-h2{font-size:clamp(1.5rem,2.2vw,2.5rem);margin:0 0 .6rem;padding-bottom:.5rem;border-bottom:1px solid #5d7a6c}
-.cols ul,.cols ol{list-style:none;margin:0;padding:0;font-size:clamp(1.15rem,1.55vw,1.8rem);line-height:1.35}
-.cols li{padding:.42em 0}
-.price li{display:flex;justify-content:space-between;gap:1rem}
-.price b,.when b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-.when li{display:grid;grid-template-columns:4.2em 1fr}
-.small-print{color:var(--on-soft);font-size:clamp(1rem,1.15vw,1.35rem);margin:.8rem 0 0}
-.how{border-top:1px solid #5d7a6c;padding-top:1.2rem;font-size:clamp(1.15rem,1.55vw,1.8rem);line-height:1.4}
-.how p{max-width:none;margin:0}
-@media(max-width:52rem){.cols{grid-template-columns:1fr}}
-@page{size:letter landscape;margin:.45in}
+:root{--bg:#17352a;--ink:#fdf8ea;--yolk:#ffc93c;--dim:#b7cdbf;--deep:#0f261d;--u:min(1vw,1.72vh)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;display:flex;flex-direction:column}
+.fat{font-family:"Bagel Fat One","Superclarendon","Rockwell","Arial Black",sans-serif;font-weight:400;line-height:1}
+.bar{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:center;background:var(--deep);color:var(--dim);padding:.45rem 1.2rem;font-size:.95rem}
+.bar a{color:inherit;padding:.35rem 0}
+.bar button{font:inherit;color:var(--deep);background:var(--dim);border:0;border-radius:3px;padding:.35rem .8rem;cursor:pointer}
+.bar button:first-of-type{margin-left:auto}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:3px}
+.board{flex:1;min-height:0;display:grid;grid-template-columns:39fr 61fr;grid-template-rows:1fr auto}
+.board:fullscreen{background:var(--bg)}
+.pic{position:relative;min-height:0;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.soon{position:absolute;left:0;right:0;bottom:0;background:var(--yolk);color:var(--deep);padding:calc(1.3*var(--u)) calc(2*var(--u))}
+.soon small{display:block;font-size:calc(1.6*var(--u))}
+.soon .fat{font-size:calc(2.7*var(--u));margin:.15em 0}
+.list{padding:calc(2.6*var(--u)) calc(3.4*var(--u));display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+h1{font-size:calc(8.6*var(--u));color:var(--yolk);letter-spacing:-.01em}
+.also{font-size:calc(2.15*var(--u));margin-top:.35em}
+h2{font-size:calc(3.3*var(--u));margin-bottom:.15em}
+.price{list-style:none}
+.price li{display:flex;align-items:baseline;gap:calc(1*var(--u));font-size:calc(3*var(--u));padding:.1em 0}
+.price i{flex:1;border-bottom:calc(.28*var(--u)) dotted #58786a;transform:translateY(-.2em)}
+.price b{font-size:calc(4.5*var(--u));color:var(--yolk)}
+.kind{font-size:calc(2.9*var(--u))}
+.wheat{font-size:calc(1.5*var(--u));color:var(--dim);margin-top:.4em}
+.tonight{grid-column:1/-1;background:var(--deep);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:calc(.6*var(--u)) calc(2*var(--u));padding:calc(1.4*var(--u)) calc(3.4*var(--u)) calc(1.4*var(--u)) calc(2*var(--u));font-size:calc(1.95*var(--u))}
+.tonight .fat{font-size:calc(2.6*var(--u))}
+.tonight b{color:var(--yolk);font-weight:600;margin-right:.35em}
+@media screen and (max-width:52rem) and (orientation:portrait),screen and (max-width:40rem){
+ :root{--u:2.05vw}html,body{height:auto}.board{display:block}.pic{height:78vw}
+ .list{display:block;padding:7vw 6vw}.list>div+div{margin-top:9vw}
+ h1{font-size:15.5vw}.also{font-size:1.2rem}.price li{font-size:1.4rem}.price b{font-size:2.1rem}h2{font-size:1.9rem}.kind{font-size:1.6rem}.wheat{font-size:1rem}
+ .soon small{font-size:1rem}.soon .fat{font-size:1.45rem}
+ .tonight{display:grid;padding:6vw;font-size:1.15rem;gap:.5rem}.tonight .fat{font-size:1.7rem}
+}
+@page{size:letter landscape;margin:0}
 @media print{
- .bar{display:none}
- body{background:#fff;color:#000;min-height:0;display:block}
- main{padding:0;gap:.5in;display:flex}
- h1{font-size:58pt}.cols li{padding:.72em 0}.top p,.small-print{color:#333}
- .top p{font-size:15pt}
- .cols{grid-template-columns:1fr 1.15fr 1fr;gap:.4in}
- h2{font-size:20pt;border-color:#666}.cols ul{font-size:14.5pt}.small-print{font-size:11pt}
- .how{font-size:14.5pt;border-color:#666}
+ :root{--u:.11in;--bg:#fff;--ink:#111;--dim:#444;--deep:#111}
+ html,body{height:auto}.bar{display:none}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .board{display:grid;width:11in;height:8.45in;flex:none}
+ h1,.price b{color:#9c2a1c}.kind{color:#111}
+ .pic{height:auto}.list{display:flex;padding:.5in .5in .4in}
+ .tonight{display:flex;background:#fff;border-top:3px solid #111;padding:.2in .5in .35in .4in}.tonight b{color:#9c2a1c}
 }
 </style>
 </head>
 <body>
-<div class="bar"><a href="./">Rest &amp; Rhythm</a><a href="menu.html">Menu and garden</a><a href="week.html">The week</a><span>Preview. We are not open yet.</span><button type="button" onclick="print()">Print the board</button></div>
-<main>
-<div class="top"><h1>Welcome. Come on in.</h1><p>Coffee is on. Sit anywhere. Stay as long as you like.</p></div>
-<div class="cols">
-<section style="padding:0"><h2>Free for everyone</h2><ul>
-<li>Coffee, regular or decaf</li><li>Herbal tea</li><li>Books to read or take home</li><li>A chair and some quiet</li><li>The greenhouse and workbench</li></ul></section>
-<section style="padding:0"><h2>Sourdough</h2><ul class="price">
-<li><span>Large loaf</span><b>$12</b></li><li><span>Small loaf</span><b>$8</b></li><li><span>Eight dinner rolls</span><b>$10</b></li></ul>
-<p class="small-print">Contains wheat and milk. Made with honey. Ask us about other allergies.</p>
-<p style="margin:1rem 0 0;font-size:clamp(1.25rem,1.75vw,2rem);line-height:1.3">If you can’t pay, take a loaf anyway.</p></section>
-<section style="padding:0"><h2>This evening</h2><ul class="when">
-<li><b>4:00</b><span>Doors open</span></li><li><b>5:30</b><span>Evening prayer</span></li><li><b>6:00</b><span>Bread together</span></li><li><b>7:00</b><span>Conversation</span></li><li><b>8:40</b><span>Night prayer</span></li><li><b>9:00</b><span>Doors close</span></li></ul></section>
+<div class="bar"><a href="./">Rest &amp; Rhythm</a><a href="menu.html">Menu and garden</a><a href="week.html">The week</a><span>Preview. Not open yet.</span><button type="button" id="full">Full screen</button><button type="button" onclick="print()">Print</button></div>
+<main class="board" id="board">
+<div class="pic"><img src="breakfast-sourdough.webp" alt="Sausage and egg on a sourdough bun, beside a mug of coffee"><div class="soon"><small>Coming soon</small><p class="fat">Sausage &amp; egg on sourdough</p><small>$7.99, or two for $15</small></div></div>
+<div class="list">
+<div><h1 class="fat">Coffee’s free.</h1><p class="also">So are the tea, the books, and a quiet place to sit.</p></div>
+<div><h2 class="fat">Sourdough</h2><ul class="price">
+<li><span>Large loaf</span><i></i><b class="fat">$12</b></li>
+<li><span>Small loaf</span><i></i><b class="fat">$8</b></li>
+<li><span>Eight dinner rolls</span><i></i><b class="fat">$10</b></li></ul></div>
+<div><p class="fat kind">Can’t pay? Take a loaf anyway.</p><p class="wheat">Bread contains wheat and milk. Made with honey.</p></div>
 </div>
-<div class="how"><p><strong>When you hear the bell,</strong> some of us stop to pray. Join us, sit quietly, or carry on with your book. All are fine.</p></div>
+<div class="tonight"><span class="fat">Tonight</span><span><b>5:30</b>Evening prayer</span><span><b>6:00</b>Bread together</span><span><b>7:00</b>Good talk</span><span><b>9:00</b>We close</span></div>
 </main>
+<script>document.getElementById('full').onclick=function(){document.getElementById('board').requestFullscreen()}</script>
 </body>
 </html>
