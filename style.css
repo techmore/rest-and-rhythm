@@ -58,3 +58,14 @@ thead th{font-weight:500;color:var(--red)}
 tbody th{font-weight:400;color:var(--soft);width:9.5rem}
 .pair+h3,.scroll+h3{margin-top:3rem}
 section a{text-underline-offset:.2em}
+.photo{display:block;width:100%;height:auto;border-radius:3px;margin-top:3rem}
+.menu{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid var(--line)}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:.1rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.menu b{font-weight:500;font-size:1.25rem}
+.menu em{font-style:normal;color:var(--red);font-variant-numeric:tabular-nums}
+.menu p{grid-column:1/-1;margin:0;color:var(--soft)}
+.plan{display:grid;grid-template-columns:1fr 4.5rem 1fr;gap:.4rem;max-width:40rem;margin:2rem 0 0;border:2px solid var(--wood);border-radius:3px;padding:.6rem}
+.plan div{background:#dde7dc;padding:.8rem .9rem;border-radius:2px;line-height:1.35}
+.plan b{display:block;font-weight:600}
+.plan .path{grid-column:2;grid-row:1/span 4;background:none;color:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:0}
+@media(max-width:44rem){.plan{grid-template-columns:1fr 2.6rem 1fr;gap:.3rem;padding:.4rem;font-size:1rem}.plan div{padding:.6rem}.plan .path span{writing-mode:vertical-rl}}
