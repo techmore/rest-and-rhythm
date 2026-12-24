@@ -27,7 +27,7 @@ section{padding:4.5rem 0 0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 3.5rem;margin-top:2rem}
 .hours{list-style:none;margin:2rem 0 0;padding:0;border-top:1px solid var(--line)}
 .hours li{display:grid;grid-template-columns:7rem 11rem 1fr;gap:.2rem 1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
-.hours span{color:var(--soft)}
+.hours li>span{color:var(--soft)}
 .hours b{font-weight:500;color:var(--red)}
 .hours div p{margin:0}
 .hours i{color:var(--soft)}
